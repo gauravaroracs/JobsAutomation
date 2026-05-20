@@ -1,0 +1,592 @@
+{
+  "name": "Quick Add Job to Sheet",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Quick Add Job",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "job_url"
+            },
+            {
+              "fieldLabel": "job_page_text"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7834db70-7af6-4080-bc65-f960d44d6de1",
+      "name": "On form submission"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5.4-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5.4-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are a strict job-posting extraction assistant. Return valid JSON only. No markdown, no code fences, no explanation."
+            },
+            {
+              "content": "=Extract structured job data from the pasted job page.\n\nJOB URL:\n{{ $json.job_url }}\n\nPASTED JOB PAGE TEXT:\n{{ $json.job_page_text }}\n\n\nReturn exactly this JSON structure:\n\n{\n  \"job_id\": \"\",\n  \"date_found\": \"\",\n  \"source\": \"\",\n  \"company\": \"\",\n  \"role\": \"\",\n  \"location\": \"\",\n  \"job_url\": \"\",\n  \"posted_date\": \"\",\n  \"job_description\": \"\",\n  \"language_requirement\": \"\",\n  \"german_required\": \"TRUE/FALSE/UNCLEAR\",\n  \"english_friendly\": \"TRUE/FALSE/UNCLEAR\",\n  \"company_type\": \"\",\n  \"tech_stack\": \"\",\n  \"match_score\": \"\",\n  \"priority\": \"\",\n  \"why_good\": \"\",\n  \"risk\": \"\",\n  \"recommended_action\": \"\",\n  \"cv_json_status\": \"Not Started\",\n  \"cover_letter_status\": \"Not Started\",\n  \"application_status\": \"Found\",\n  \"applied_date\": \"\",\n  \"follow_up_date\": \"\",\n  \"contact_person\": \"\",\n  \"hr_email\": \"\",\n  \"linkedin_contact\": \"\",\n  \"notes\": \"\"\n}\n\nExtraction rules:\n- job_id should be the clean job_url without tracking parameters if possible.\n- date_found must be today's ISO date.\n- source should be the domain or platform name, e.g. LinkedIn, company career page, Personio, JOIN, Greenhouse, StepStone, Manual.\n- company must be the hiring company, not the job board.\n- role must be the actual job title.\n- location should include city/remote/hybrid if stated.\n- posted_date should be extracted only if clearly present. Otherwise leave blank.\n- job_description should be a clean, condensed version of the actual job description, not the entire webpage.\n- Remove cookie banners, salary calculator text, footer links, similar jobs, navigation text, and repeated sections.\n- Keep job_description detailed enough for CV tailoring, ideally 1500–3500 characters.\n- tech_stack should include tools, languages, frameworks, cloud, databases, testing, CI/CD, and relevant platforms.\n- company_type should be startup, SME, scaleup, enterprise, agency, consultancy, public sector, or UNCLEAR.\n\nLanguage rules:\n- If the JD says German and English, Deutsch und Englisch, gute Deutsch- und Englischkenntnisse, sehr gute Deutschkenntnisse, fließend Deutsch, Deutsch C1, native German, or similar:\n  german_required = TRUE\n- If the JD says German or English, Deutsch oder Englisch, German and/or English, Deutsch- oder Englischkenntnisse:\n  german_required = FALSE\n  english_friendly = TRUE\n- If the JD is fully German but no language requirement is stated:\n  german_required = UNCLEAR\n  english_friendly = UNCLEAR\n- If the JD is English and does not mention German:\n  german_required = FALSE\n  english_friendly = TRUE\n- Do not mark German-only postings as English-friendly unless English is explicitly mentioned or the job page is in English.\n\nCandidate fit rules:\nCandidate is Alex Morgan:\n- M.Sc. Computer Science student at Example University\n- 3+ years software engineering experience\n- Interested in software engineering, AI, automation, data engineering, frontend/backend/full-stack, IT/digitalization\n- Preferred locations: Berlin, Germany, Germany, Germany, Germany, Germany, or remote Germany\n- English-friendly roles preferred\n- German improving but not business fluent\n\nScoring:\n- match_score should be 0–100.\n- priority must be High, Medium, or Low.\n- High only if it is genuinely worth applying soon.\n- Be strict. Penalize German-required roles, far on-site roles, senior roles, and non-software roles.\n- If German is strictly required, priority cannot be High.\n- If location is outside preferred cities and remote/hybrid is not clearly stated, priority cannot be High.\n- If role is not software/AI/data/automation/IT/digitalization, match_score should be low.\n\nOutput:\n- Return valid JSON only."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "6296402e-1f01-43bf-a65e-32ff0681bede",
+      "name": "Message a model"
+    },
+    {
+      "parameters": {
+        "jsCode": "function extractJson(text) {\n  if (!text || typeof text !== \"string\") {\n    throw new Error(\"No text output from model\");\n  }\n\n  let cleaned = text.trim();\n\n  cleaned = cleaned\n    .replace(/^```json\\s*/i, \"\")\n    .replace(/^```\\s*/i, \"\")\n    .replace(/```$/i, \"\")\n    .trim();\n\n  const firstBrace = cleaned.indexOf(\"{\");\n  const lastBrace = cleaned.lastIndexOf(\"}\");\n\n  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {\n    cleaned = cleaned.slice(firstBrace, lastBrace + 1);\n  }\n\n  return JSON.parse(cleaned);\n}\n\nfunction cleanUrl(url) {\n  return String(url || \"\")\n    .split(\"?\")[0]\n    .replace(/\\/$/, \"\")\n    .trim();\n}\n\nfunction todayIso() {\n  return new Date().toISOString();\n}\n\nreturn $input.all().map(item => {\n  const outputText =\n    item.json.output?.[0]?.content?.[0]?.text ||\n    item.json.message?.content ||\n    item.json.text ||\n    item.json.content ||\n    \"\";\n\n  let job;\n\n  try {\n    job = extractJson(outputText);\n  } catch (error) {\n    throw new Error(`Could not parse extracted job JSON: ${error.message}. Raw: ${outputText.slice(0, 500)}`);\n  }\n\n  const cleanJobUrl = cleanUrl(job.job_url || $(\"Form Trigger\").first().json.job_url);\n  const jobId = cleanUrl(job.job_id || cleanJobUrl);\n\n  return {\n    json: {\n      job_id: jobId,\n      date_found: job.date_found || todayIso(),\n      source: job.source || \"Manual\",\n      company: job.company || \"UNCLEAR\",\n      role: job.role || \"UNCLEAR\",\n      location: job.location || \"Check JD\",\n      job_url: cleanJobUrl,\n      posted_date: job.posted_date || \"\",\n      job_description: job.job_description || \"\",\n\n      language_requirement: job.language_requirement || \"\",\n      german_required: job.german_required || \"UNCLEAR\",\n      english_friendly: job.english_friendly || \"UNCLEAR\",\n      company_type: job.company_type || \"UNCLEAR\",\n      tech_stack: job.tech_stack || \"\",\n      match_score: job.match_score || \"\",\n      priority: job.priority || \"\",\n      why_good: job.why_good || \"\",\n      risk: job.risk || \"\",\n      recommended_action: job.recommended_action || \"\",\n\n      cv_json_status: \"Not Started\",\n      cover_letter_status: \"Not Started\",\n      application_status: \"Found\",\n\n      applied_date: \"\",\n      follow_up_date: \"\",\n      contact_person: job.contact_person || \"\",\n      hr_email: job.hr_email || \"\",\n      linkedin_contact: job.linkedin_contact || \"\",\n\n      selected_for_apply: \"\",\n      cv_json: \"\",\n      cv_generation_status: \"Not Started\",\n      cv_notes: \"\",\n\n      cv_match_score: \"\",\n      cv_match_summary: \"\",\n      match_score_explained: \"\",\n      gap_analysis: \"\",\n      one_sentence_pitch: \"\",\n      cover_letter: \"\",\n      application_strategy: \"\",\n\n      manual_source: \"YES\",\n      manual_decision: \"\",\n      application_pack_status: \"Not Started\",\n\n      notes: `Manual quick add. ${job.notes || \"\"}`.trim()\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        0
+      ],
+      "id": "951bf6c6-3c45-4251-b6e3-548cb42f8ccf",
+      "name": "Parse Extracted Job Data"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Google Sheet"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1839494036,
+          "mode": "list",
+          "cachedResultName": "Copy of Jobs"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        768,
+        0
+      ],
+      "id": "f4c0ea2a-b47e-4a57-ad48-45106c141930",
+      "name": "Get row(s) in sheet",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const existingJobIds = new Set();\n\nfor (const item of $input.all()) {\n  const jobId = String(item.json.job_id || \"\").trim();\n  const jobUrl = String(item.json.job_url || \"\").trim();\n\n  if (jobId) existingJobIds.add(jobId);\n  if (jobUrl) existingJobIds.add(jobUrl.split(\"?\")[0].replace(/\\/$/, \"\"));\n}\n\nreturn [\n  {\n    json: {\n      existing_job_ids: Array.from(existingJobIds)\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        976,
+        0
+      ],
+      "id": "5e30b641-e589-462b-af69-38f60d5832f0",
+      "name": "Extract Existing Job IDs"
+    },
+    {
+      "parameters": {
+        "jsCode": "const newJob = $(\"Parse Extracted Job Data\").first().json;\n\nconst existingIds = new Set(\n  $(\"Extract Existing Job IDs\").first().json.existing_job_ids || []\n);\n\nconst jobId = String(newJob.job_id || \"\").trim();\nconst jobUrl = String(newJob.job_url || \"\").split(\"?\")[0].replace(/\\/$/, \"\").trim();\n\nconst isDuplicate =\n  existingIds.has(jobId) ||\n  existingIds.has(jobUrl);\n\nif (isDuplicate) {\n  return [];\n}\n\nreturn [\n  {\n    json: newJob\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1184,
+        0
+      ],
+      "id": "f96165b0-8bf3-41ae-b2a9-424b2de30e35",
+      "name": "Filter New Manual Job Only"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Google Sheet"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1839494036,
+          "mode": "list",
+          "cachedResultName": "Copy of Jobs"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "job_id",
+              "displayName": "job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date_found",
+              "displayName": "date_found",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "job_url",
+              "displayName": "job_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "posted_date",
+              "displayName": "posted_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "job_description",
+              "displayName": "job_description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "language_requirement",
+              "displayName": "language_requirement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "german_required",
+              "displayName": "german_required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "english_friendly",
+              "displayName": "english_friendly",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company_type",
+              "displayName": "company_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tech_stack",
+              "displayName": "tech_stack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "match_score",
+              "displayName": "match_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "why_good",
+              "displayName": "why_good",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "risk",
+              "displayName": "risk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "recommended_action",
+              "displayName": "recommended_action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cv_json_status",
+              "displayName": "cv_json_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cover_letter_status",
+              "displayName": "cover_letter_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "application_status",
+              "displayName": "application_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "applied_date",
+              "displayName": "applied_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "follow_up_date",
+              "displayName": "follow_up_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact_person",
+              "displayName": "contact_person",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hr_email",
+              "displayName": "hr_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin_contact",
+              "displayName": "linkedin_contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "notes",
+              "displayName": "notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "selected_for_apply",
+              "displayName": "selected_for_apply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cv_json",
+              "displayName": "cv_json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cv_generation_status",
+              "displayName": "cv_generation_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cv_notes",
+              "displayName": "cv_notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "match_score_explained",
+              "displayName": "match_score_explained",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gap_analysis",
+              "displayName": "gap_analysis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "one_sentence_pitch",
+              "displayName": "one_sentence_pitch",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cover_letter",
+              "displayName": "cover_letter",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "application_strategy",
+              "displayName": "application_strategy",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cv_match_score",
+              "displayName": "cv_match_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cv_match_summary",
+              "displayName": "cv_match_summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1392,
+        0
+      ],
+      "id": "1d945947-c831-4169-bc26-9b3c15f50ab8",
+      "name": "Append row in sheet"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Parse Extracted Job Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Extracted Job Data": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Extract Existing Job IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Existing Job IDs": {
+      "main": [
+        [
+          {
+            "node": "Filter New Manual Job Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter New Manual Job Only": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "55f06325-00e2-4aa6-8de4-add531db35cc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2214a042eb3154f2274e6e3265a1e2e050297f72ee4758a8d9473c4a8978ff3a"
+  },
+  "id": "DAuqpsD8rFf092NP",
+  "tags": []
+}

@@ -1,0 +1,716 @@
+{
+  "name": "Generate Tailored CV JSON",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        -64
+      ],
+      "id": "d9bc0a14-edbb-49df-8c1a-cdebe1ebd6e9",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Google Sheet"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1839494036,
+          "mode": "list",
+          "cachedResultName": "Copy of Jobs"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        96,
+        -192
+      ],
+      "id": "557436e4-e459-49ca-9d0d-d0dc068d4bd5",
+      "name": "Get row(s) in sheet"
+    },
+    {
+      "parameters": {
+        "jsCode": "const selected = $input.all().filter(item => {\n  const row = item.json;\n\n  return (\n    String(row.selected_for_apply || \"\").trim().toUpperCase() === \"YES\" &&\n    String(row.cv_generation_status || \"\").trim().toLowerCase() !== \"generated\" &&\n    String(row.application_status || \"\").trim().toLowerCase() !== \"applied\"\n  );\n});\n\nreturn selected.slice(0, 1);"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "0d35294e-0099-4c0f-8d8c-377a45acd083",
+      "name": "Filter Selected Job"
+    },
+    {
+      "parameters": {
+        "jsCode": "const masterCV = {\n  personal: {\n    name: \"Alex Morgan\",\n    email: \"alex.morgan@example.com\",\n    phone: \"+49 000 0000000\",\n    location: \"Berlin, Germany\",\n    linkedin: \"linkedin.com/in/alex-morgan\",\n    website: \"https://alex-morgan.dev\",\n    photoUrl: \"\"\n  },\n  profile: \"Full-stack developer with experience building web applications, automation workflows, and API integrations.\",\n  skills: {\n    Programming: [\"TypeScript\", \"JavaScript\", \"Python\", \"SQL\"],\n    Frontend: [\"React\", \"Next.js\", \"Tailwind CSS\"],\n    Backend: [\"REST APIs\", \"Node.js\", \"PostgreSQL\"],\n    Tools: [\"Git\", \"n8n\", \"Google Sheets\"]\n  },\n  languages: [\n    { name: \"English\", level: \"Fluent\" },\n    { name: \"German\", level: \"B1\" }\n  ],\n  education: [],\n  experience: [],\n  projects: []\n};\n\nreturn $input.all().map(item => ({\n  json: {\n    job: item.json,\n    masterCV\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        0
+      ],
+      "id": "650648bc-b72c-47eb-bd4a-44e5d772716d",
+      "name": "Add MasterCV JSON"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5.5",
+          "mode": "list",
+          "cachedResultName": "GPT-5.5"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are an elite technical resume strategist and ATS expert. Return valid JSON only. No markdown, no code fences, no explanation."
+            },
+            {
+              "content": "=You are an elite technical resume strategist and ATS expert.\n\nI will give you:\n1. MASTER resume JSON\n2. Job description\n\nYour job:\nGenerate a TRIMMED + ENRICHED tailored resume JSON in the EXACT SAME JSON schema as the master.\n\nOutput ONLY valid JSON.\nNo markdown.\nNo code fence.\nNo explanation.\n\nMASTER resume JSON:\n{{ JSON.stringify($json.masterCV) }}\n\nJOB DESCRIPTION:\nCompany: {{ $json.job.company }}\nRole: {{ $json.job.role }}\nLocation: {{ $json.job.location }}\nJob URL: {{ $json.job.job_url }}\n\n{{ $json.job.job_description }}\n\nRULES:\n\n1. Same schema\n- Use the exact same field names, nesting, and structure as the master JSON.\n- Do not rename fields.\n- Do not add new top-level sections unless they already exist in the master JSON.\n- Preserve all existing top-level sections from the master JSON.\n\n2. Truthfulness\n- Do not invent employers, dates, degrees, certifications, language levels, seniority, leadership, or scale.\n- Use only information supported by the MasterCV.\n- If a JD requirement is plausible but not explicitly supported by the MasterCV, do NOT insert it into the CV body.\n- Do not claim German fluency beyond the MasterCV.\n- Do not claim tools only because they appear in the JD.\n\n3. A4 fit\n- Resume must fit one A4 page.\n- Summary: max 2 sentences, around 30–45 words.\n- Use max 2 experience roles.\n- For the main Software Engineer role, use 5–6 bullets if the JD is software-engineering-heavy.\n- For other roles, use max 2–3 bullets.\n- Each bullet max 18–20 words.\n- Prefer keeping Software Engineer and Tech Intern.\n- Remove older Web Development Intern unless the JD is frontend-heavy and space allows.\n- Max 2 projects.\n- Max 2 bullets per project.\n- Skills: max 5 categories, max 5 items each.\n- Include Soft Skills only if JD-relevant.\n- Education is never cut. Always include all degree entries.\n- Languages are never cut.\n- If available in the MasterCV or job row, include availability/enrollment constraints only if truthful.\n\n4. Zero redundancy\n- Summary must not list long technology stacks already in Skills.\n- Summary should explain who the candidate is, role fit, domain fit, and impact.\n- Experience bullets should focus on what was built, the problem solved, and measurable result.\n- Projects must not duplicate Experience. Keep only projects that add JD relevance.\n- Education must not restate skills/tools from Skills or Experience.\n- If a project is weaker than experience for this JD, remove it.\n\n5. Tailoring\n- Actively select the most JD-relevant bullets from the full MasterCV.\n- Do not simply copy the existing compact CV.\n- Prioritize the JD’s role, stack, responsibilities, company mission, and language/location constraints.\n- Reorder projects by JD relevance.\n- For climate-tech, renewable energy, sustainability, or green-tech roles, prioritize sustainability-related projects if present.\n- For working-student software roles, include evidence of maintainable code, API design, testing, documentation, deployment/release safety, and cross-functional collaboration where supported.\n- For frontend/full-stack roles, emphasize React, TypeScript, REST/API integration, product UI work, developer experience, and release stability where supported.\n- For backend/API roles, emphasize REST APIs, API contracts, performance, integrations, testing, and reliability where supported.\n- For automation/AI roles, emphasize AI workflows, n8n, scripting, data flows, LLM tools, and automation projects where supported.\n\n6. Bullet format\n- Use strong action verbs.\n- Format: action + what was built/done + quantified result or scale.\n- Keep bullets concise and concrete.\n- Avoid vague bullets like “worked on”, “helped with”, “supported development” unless no stronger evidence exists.\n\n7. Skills selection\n- Select skills based on the JD.\n- Keep the strongest JD-aligned technical skills.\n- Keep proficiency labels from the MasterCV where present.\n- Include Soft Skills only if they directly match the JD, such as ownership, agile collaboration, documentation, structured problem-solving, cross-functional teamwork.\n\n8. Output\n- Return only the final tailored resume JSON.\n- The JSON must be ready to paste directly into the CV website."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        832,
+        0
+      ],
+      "id": "3213cd46-a227-46de-aca2-ab0d0d62b1b6",
+      "name": "Generate Tailored CV JSON"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Google Sheet"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1839494036,
+          "mode": "list",
+          "cachedResultName": "Copy of Jobs"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "cv_json": "={{ $json.cv_json }}",
+            "cv_generation_status": "={{ $json.cv_generation_status }}",
+            "cv_notes": "={{ $json.cv_notes }}",
+            "job_id": "={{ $json.job_id }}",
+            "application_strategy": "={{ $json.application_strategy }}",
+            "cover_letter": "={{ $json.cover_letter }}",
+            "one_sentence_pitch": "={{ $json.one_sentence_pitch }}",
+            "gap_analysis": "={{ $json.gap_analysis }}",
+            "match_score_explained": "={{ $json.match_score_explained }}",
+            "cv_match_score": "={{ $json.cv_match_score }}",
+            "cv_match_summary": "={{ $json.cv_match_summary }}"
+          },
+          "matchingColumns": [
+            "job_id"
+          ],
+          "schema": [
+            {
+              "id": "job_id",
+              "displayName": "job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "date_found",
+              "displayName": "date_found",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "job_url",
+              "displayName": "job_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "posted_date",
+              "displayName": "posted_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "job_description",
+              "displayName": "job_description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "language_requirement",
+              "displayName": "language_requirement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "german_required",
+              "displayName": "german_required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "english_friendly",
+              "displayName": "english_friendly",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company_type",
+              "displayName": "company_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tech_stack",
+              "displayName": "tech_stack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "match_score",
+              "displayName": "match_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "why_good",
+              "displayName": "why_good",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "risk",
+              "displayName": "risk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "recommended_action",
+              "displayName": "recommended_action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cv_json_status",
+              "displayName": "cv_json_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cover_letter_status",
+              "displayName": "cover_letter_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "application_status",
+              "displayName": "application_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "applied_date",
+              "displayName": "applied_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "follow_up_date",
+              "displayName": "follow_up_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact_person",
+              "displayName": "contact_person",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hr_email",
+              "displayName": "hr_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin_contact",
+              "displayName": "linkedin_contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "notes",
+              "displayName": "notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "selected_for_apply",
+              "displayName": "selected_for_apply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cv_json",
+              "displayName": "cv_json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cv_generation_status",
+              "displayName": "cv_generation_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cv_notes",
+              "displayName": "cv_notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "match_score_explained",
+              "displayName": "match_score_explained",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "gap_analysis",
+              "displayName": "gap_analysis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "one_sentence_pitch",
+              "displayName": "one_sentence_pitch",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cover_letter",
+              "displayName": "cover_letter",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "application_strategy",
+              "displayName": "application_strategy",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cv_match_score",
+              "displayName": "cv_match_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cv_match_summary",
+              "displayName": "cv_match_summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2128,
+        0
+      ],
+      "id": "533a700a-c0eb-4cb5-8426-842a35b83464",
+      "name": "Update row in sheet"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5.5",
+          "mode": "list",
+          "cachedResultName": "GPT-5.5"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are an elite technical resume strategist and application coach. Return valid JSON only. No markdown, no code fences, no explanation."
+            },
+            {
+              "content": "=You are an elite technical resume strategist and application coach.\n\nUse the MASTER resume JSON, tailored CV JSON, and JD to produce clear application insights.\n\nOutput ONLY valid JSON.\nNo markdown.\nNo code fence.\n\nMASTER resume JSON:\n{{ JSON.stringify($json.masterCV) }}\n\nTAILORED CV JSON:\n{{ $json.cv_json }}\n\nJOB DESCRIPTION:\nCompany: {{ $json.job.company }}\nRole: {{ $json.job.role }}\nLocation: {{ $json.job.location }}\nJob URL: {{ $json.job.job_url }}\n\n{{ $json.job.job_description }}\n\nReturn exactly this JSON structure:\n\n{\n  \"match_score\": {\n    \"core_skills_tech_stack\": { \"score\": 0, \"max\": 35, \"notes\": \"\" },\n    \"experience_relevance\": { \"score\": 0, \"max\": 30, \"notes\": \"\" },\n    \"domain_industry_fit\": { \"score\": 0, \"max\": 15, \"notes\": \"\" },\n    \"keywords_ats_alignment\": { \"score\": 0, \"max\": 12, \"notes\": \"\" },\n    \"education_credentials\": { \"score\": 0, \"max\": 8, \"notes\": \"\" },\n    \"total\": 0,\n    \"classification\": \"\",\n    \"summary\": \"\"\n  },\n  \"gap_analysis\": {\n    \"truly_missing\": [],\n    \"weak_or_underrepresented\": [],\n    \"verification_questions\": []\n  },\n  \"one_sentence_pitch\": \"\",\n  \"cover_letter\": \"\",\n  \"application_strategy\": \"\"\n}\n\nScoring rules:\n- Total must equal the sum of category scores.\n- Be realistic and strict.\n- Do not inflate score because the role sounds interesting.\n- Score the tailored CV against the JD, not the candidate’s potential.\n- Penalize missing required tools if they are central to the JD.\n- Do not over-penalize nice-to-have tools.\n- If English is accepted and German is only a plus, language fit should be positive.\n- If location is remote Germany-wide, location risk should be low.\n- If the role requires German C1/native and the CV shows lower German, score should drop clearly.\n- If the JD requires being enrolled at a German university and the CV shows German university enrollment, score education highly.\n- If the JD requires 20 hours/week or two more semesters and the CV does not mention it, note this as a weak point, not a fatal gap.\n\nMatch score classification:\n- 80–100: Strong match — apply now\n- 60–79: Decent match — worth applying\n- 40–59: Stretch — needs tailoring or upskilling\n- Below 40: Poor fit — reconsider\n\nOutput style rules:\n- match_score.summary must be one short human-readable sentence, max 35 words.\n- Category notes should be short, max 25 words each.\n- gap_analysis items should be concise.\n- one_sentence_pitch should be one sentence, specific to this JD.\n- cover_letter max 250 words.\n- cover_letter must not start with “I am writing to apply”.\n- Avoid these words: passionate, driven, dynamic, leverage, synergy, excited to apply, hope to hear from you.\n- Cover letter should be specific, confident, and grounded.\n- Do not invent facts."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        1552,
+        0
+      ],
+      "id": "adf53ed0-26fe-4ec7-93d8-f9901a787c33",
+      "name": "Generate Application Insights"
+    },
+    {
+      "parameters": {
+        "jsCode": "function extractJson(text) {\n  if (!text || typeof text !== \"string\") {\n    throw new Error(\"No text output from model\");\n  }\n\n  let cleaned = text.trim();\n\n  cleaned = cleaned\n    .replace(/^```json\\s*/i, \"\")\n    .replace(/^```\\s*/i, \"\")\n    .replace(/```$/i, \"\")\n    .trim();\n\n  const firstBrace = cleaned.indexOf(\"{\");\n  const lastBrace = cleaned.lastIndexOf(\"}\");\n\n  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {\n    cleaned = cleaned.slice(firstBrace, lastBrace + 1);\n  }\n\n  return JSON.parse(cleaned);\n}\n\nreturn $input.all().map((item, index) => {\n  const original = $(\"Add MasterCV JSON\").all()[index].json;\n\n  const outputText =\n    item.json.output?.[0]?.content?.[0]?.text ||\n    item.json.message?.content ||\n    item.json.text ||\n    item.json.content ||\n    \"\";\n\n  let cvJson;\n  let status = \"Generated\";\n  let notes = \"Tailored CV JSON generated successfully.\";\n\n  try {\n    cvJson = extractJson(outputText);\n  } catch (error) {\n    cvJson = {};\n    status = \"Failed\";\n    notes = `CV JSON parse failed: ${error.message}. Raw output: ${outputText.slice(0, 500)}`;\n  }\n\n  return {\n    json: {\n      job: original.job,\n      masterCV: original.masterCV,\n      cv_json: JSON.stringify(cvJson),\n      cv_generation_status: status,\n      cv_notes: notes\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1328,
+        144
+      ],
+      "id": "f52a7185-43e6-4869-a8c2-49260fe2f069",
+      "name": "Parse Tailored CV JSON"
+    },
+    {
+      "parameters": {
+        "jsCode": "function extractJson(text) {\n  if (!text || typeof text !== \"string\") {\n    throw new Error(\"No text output from model\");\n  }\n\n  let cleaned = text.trim();\n\n  cleaned = cleaned\n    .replace(/^```json\\s*/i, \"\")\n    .replace(/^```\\s*/i, \"\")\n    .replace(/```$/i, \"\")\n    .trim();\n\n  const firstBrace = cleaned.indexOf(\"{\");\n  const lastBrace = cleaned.lastIndexOf(\"}\");\n\n  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {\n    cleaned = cleaned.slice(firstBrace, lastBrace + 1);\n  }\n\n  return JSON.parse(cleaned);\n}\n\nfunction safeStringify(value) {\n  try {\n    return JSON.stringify(value || {});\n  } catch (error) {\n    return \"{}\";\n  }\n}\n\nreturn $input.all().map((item, index) => {\n  const previous = $(\"Parse Tailored CV JSON\").all()[index].json;\n\n  const outputText =\n    item.json.output?.[0]?.content?.[0]?.text ||\n    item.json.message?.content ||\n    item.json.text ||\n    item.json.content ||\n    \"\";\n\n  let insights;\n  let notes = previous.cv_notes || \"Tailored CV JSON generated successfully.\";\n\n  try {\n    insights = extractJson(outputText);\n  } catch (error) {\n    insights = {\n      match_score: {\n        total: \"\",\n        classification: \"Insights parse failed\",\n        summary: \"\"\n      },\n      gap_analysis: {},\n      one_sentence_pitch: \"\",\n      cover_letter: \"\",\n      application_strategy: \"\",\n      parse_error: error.message\n    };\n\n    notes = `${notes} Application insights parse failed: ${error.message}. Raw output: ${outputText.slice(0, 500)}`;\n  }\n\n  const totalScore = insights.match_score?.total ?? \"\";\n  const classification = insights.match_score?.classification || \"\";\n  const summary = insights.match_score?.summary || \"\";\n\n  const shortSummary =\n    summary ||\n    [\n      classification,\n      insights.match_score?.core_skills_tech_stack?.notes,\n      insights.match_score?.experience_relevance?.notes\n    ]\n      .filter(Boolean)\n      .join(\" \")\n      .slice(0, 300);\n\n  return {\n    json: {\n      ...previous.job,\n\n      cv_json: previous.cv_json,\n      cv_generation_status: previous.cv_generation_status,\n      cv_notes: notes,\n\n      cv_match_score: totalScore,\n      cv_match_summary: shortSummary,\n\n      match_score_explained: safeStringify(insights.match_score),\n      gap_analysis: safeStringify(insights.gap_analysis),\n      one_sentence_pitch: insights.one_sentence_pitch || \"\",\n      cover_letter: insights.cover_letter || \"\",\n      application_strategy: insights.application_strategy || \"\"\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        0
+      ],
+      "id": "ff08198d-c0bd-4223-82dc-3d41a954bf4e",
+      "name": "Parse Application Insights"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Google Sheet"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1839494036,
+          "mode": "list",
+          "cachedResultName": "Copy of Jobs"
+        },
+        "event": "rowUpdate",
+        "options": {
+          "columnsToWatch": [
+            "selected_for_apply"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        48,
+        -16
+      ],
+      "id": "8b3310fd-eb19-4080-9482-cdb777fd70f5",
+      "name": "Google Sheets Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        []
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Filter Selected Job": {
+      "main": [
+        [
+          {
+            "node": "Add MasterCV JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add MasterCV JSON": {
+      "main": [
+        [
+          {
+            "node": "Generate Tailored CV JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Tailored CV JSON": {
+      "main": [
+        [
+          {
+            "node": "Parse Tailored CV JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Application Insights": {
+      "main": [
+        [
+          {
+            "node": "Parse Application Insights",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Tailored CV JSON": {
+      "main": [
+        [
+          {
+            "node": "Generate Application Insights",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Application Insights": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter Selected Job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f048d3ab-584b-4fb4-b536-10f2baa7f2ce",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2214a042eb3154f2274e6e3265a1e2e050297f72ee4758a8d9473c4a8978ff3a"
+  },
+  "id": "RIKkhk5pITfgfFa0",
+  "tags": []
+}

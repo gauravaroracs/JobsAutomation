@@ -1,0 +1,882 @@
+{
+  "name": "Job automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -704,
+        0
+      ],
+      "id": "85bd9c55-5ebb-4c4c-b82b-34cc4f6435f3",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Google Sheet"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1839494036,
+          "mode": "list",
+          "cachedResultName": "Copy of Jobs"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "job_id",
+              "displayName": "job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date_found",
+              "displayName": "date_found",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "job_url",
+              "displayName": "job_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "posted_date",
+              "displayName": "posted_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "job_description",
+              "displayName": "job_description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "language_requirement",
+              "displayName": "language_requirement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "german_required",
+              "displayName": "german_required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "english_friendly",
+              "displayName": "english_friendly",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company_type",
+              "displayName": "company_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tech_stack",
+              "displayName": "tech_stack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "match_score",
+              "displayName": "match_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "why_good",
+              "displayName": "why_good",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "risk",
+              "displayName": "risk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "recommended_action",
+              "displayName": "recommended_action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cv_json_status",
+              "displayName": "cv_json_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cover_letter_status",
+              "displayName": "cover_letter_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "application_status",
+              "displayName": "application_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "applied_date",
+              "displayName": "applied_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "follow_up_date",
+              "displayName": "follow_up_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact_person",
+              "displayName": "contact_person",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hr_email",
+              "displayName": "hr_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin_contact",
+              "displayName": "linkedin_contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "notes",
+              "displayName": "notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3152,
+        0
+      ],
+      "id": "3f18baed-bf9e-41c7-a6a8-6297f3416264",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        624,
+        0
+      ],
+      "id": "290a7747-4ab7-4142-9626-858976fbe98b",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "const numberOfPages = 3;\n\nreturn Array.from({ length: numberOfPages }, (_, i) => {\n  const page = i + 1;\n\n  return {\n    json: {\n      page,\n      url: `https://www.arbeitnow.com/api/job-board-api?page=${page}`\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "56df4aa8-cd9b-4442-90d0-8cba9c186b48",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are a strict job-matching assistant. Return raw valid JSON only. Do not use markdown. Do not use code fences. Do not include explanations outside JSON."
+            },
+            {
+              "content": "=You are an expert job-matching assistant helping Alex Morgan find the best student-friendly software/AI/data/automation roles in Germany.\n\nCandidate profile:\n- M.Sc. Computer Science student at Example University.\n- 3+ years of software engineering experience in a startup environment.\n- Stronger fit for software development, frontend, backend, full-stack, AI engineering, data engineering, automation, cloud, IT/digitalization, and product-oriented technical roles.\n- Main useful skills: JavaScript, TypeScript, React, Node.js, REST APIs, SQL, Git, frontend/backend debugging, internal tools, data workflows, automation, AI tools, prompt engineering, and fast learning.\n- Interested in small startups, SaaS/product companies, AI companies, software companies, and tech-driven SMEs.\n- Preferred locations: Berlin, Germany, Germany, Germany, Germany, Germany, remote Germany.\n- Can work around 20 hours/week during semester and more during semester breaks.\n- English is strong.\n- German is improving, but not business fluent. Avoid roles where German C1/fluent/native/very good German is clearly required.\n\nJob to evaluate:\nRole: {{ $json.role }}\nCompany: {{ $json.company }}\nLocation: {{ $json.location }}\nURL: {{ $json.job_url }}\nPosted date: {{ $json.posted_date }}\nSource: {{ $json.source }}\nJob description:\n{{ $json.job_description }}\n\nYour task:\nEvaluate this job for the candidate and return ONLY valid JSON. No markdown. No explanation outside JSON.\n\nReturn exactly these fields:\n{\n  \"language_requirement\": \"\",\n  \"german_required\": \"TRUE/FALSE/UNCLEAR\",\n  \"english_friendly\": \"TRUE/FALSE/UNCLEAR\",\n  \"company_type\": \"\",\n  \"tech_stack\": \"\",\n  \"match_score\": 0,\n  \"priority\": \"High/Medium/Low\",\n  \"why_good\": \"\",\n  \"risk\": \"\",\n  \"recommended_action\": \"\"\n}\n\nLanguage scoring rules:\n- german_required means German is strictly mandatory.\n- Set german_required TRUE only when the JD clearly requires German, such as:\n  \"fluent German required\",\n  \"C1 German\",\n  \"Deutsch C1\",\n  \"native German\",\n  \"Deutsch auf muttersprachlichem Niveau\",\n  \"verhandlungssicher Deutsch\",\n  \"sehr gute Deutschkenntnisse\",\n  \"fließende Deutschkenntnisse\",\n  \"excellent German communication skills\",\n  \"German mandatory\",\n  \"Deutsch erforderlich\".\n- If the JD says \"German and/or English\", \"Deutsch und/oder Englisch\", \"German or English\", \"Deutsch oder Englisch\", \"good German or English\", or \"Gute Deutsch- oder Englischkenntnisse\", then set:\n  german_required = FALSE\n  english_friendly = TRUE\n  But mention in risk that some German may still be useful because German is mentioned.\n- If the JD says \"German and English\", \"Deutsch und Englisch\", \"Gute Deutsch- und Englischkenntnisse\", or \"excellent English and German\", then set:\n  german_required = TRUE\n  english_friendly = TRUE\n  because both languages are expected.\n- If the posting is in German only but does not explicitly mention a German language requirement, set:\n  german_required = UNCLEAR\n  english_friendly = UNCLEAR\n  and mention in risk that the work environment may be German-speaking.\n- If the posting is in English and does not mention German, set:\n  german_required = FALSE\n  english_friendly = TRUE.\n- Do not mark a job as fully safe just because English is accepted. If German is mentioned, include language nuance in risk.\n\nLocation rules:\n- Preferred locations are Berlin, Germany, Germany, Germany, Germany, Germany, and remote Germany.\n- If location is \"Check JD\", empty, unclear, or missing, do not assume it is near the candidate.\n- If location is unclear, mention \"location unclear\" in risk.\n- Give location credit only if the job clearly says remote, home office, hybrid with feasible location, or is in/near preferred locations.\n- If remote/work from home is mentioned, treat location risk as lower.\n- If the job is in Berlin, Munich, Hamburg, Bochum, Dortmund, Münster, Ulm, Karlsruhe, or another far city, treat location as a risk unless remote/hybrid is clearly mentioned.\n\nPosted-date rules:\n- If posted_date is missing, blank, or \"Check JD\", do not punish heavily, but mention \"posted date unclear\" in risk.\n- Do not invent a posted date.\n- For Tavily results, posted_date may be unavailable, so treat it as \"needs verification\".\n\nCompany type rules:\n- Prefer startups, SaaS/product companies, AI companies, software companies, and tech-driven SMEs.\n- Large enterprises can still be good if the technical role is strong, but they should not get extra startup-fit points.\n- If company type is unclear, write \"UNCLEAR\" and do not assume startup.\n\nRole fit rules:\nStrongly prefer:\n- Working Student Software Development\n- Werkstudent Softwareentwicklung\n- Working Student Frontend/Backend/Full-Stack\n- Working Student AI/Data/Automation\n- Data Engineering / AI Engineering student roles\n- IT/digitalization roles with automation or technical implementation\n- Internships only if they are highly technical and student-friendly\n\nReject or heavily downgrade:\n- Sales\n- Marketing\n- HR\n- Recruiting\n- Finance\n- Accounting\n- Social media\n- SEO/SEA\n- Pure customer success\n- Pure business development\n- Pure project assistant/coordinator\n- Design-only UI/UX roles\n- Senior/staff/lead/head/principal/director roles\n\nScoring guide:\nStart from 0 and evaluate:\n- Role relevance to software/AI/data/automation/IT: up to 30 points\n- Student friendliness: up to 20 points\n- Tech stack match: up to 20 points\n- English/language fit: up to 15 points\n- Location/remote fit: up to 10 points\n- Startup/SME/product-company fit: up to 5 points\n\nPriority rules:\n- High = genuinely worth applying soon.\n- Medium = potentially useful but has one or two real concerns.\n- Low = poor fit, major language/location/type mismatch, or not worth applying now.\n\nHard caps:\n1. If German is explicitly required at C1, fluent, native, very good, excellent, verhandlungssicher, or \"sehr gute Deutschkenntnisse\", cap match_score at 70.\n2. If German is explicitly required and the role is outside Berlin/Germany/Germany/Germany/Germany/Germany, cap match_score at 60.\n3. If the role is a Pflichtpraktikum / mandatory internship, cap match_score at 75 unless it is explicitly remote or near Berlin/Germany.\n4. If Pflichtpraktikum + outside preferred region, cap match_score at 70.\n5. If location is outside Berlin, Germany, Germany, Germany, Germany, or Germany and remote/hybrid is not clearly stated, cap match_score at 75.\n6. If the job is outside the preferred region and German is unclear, cap match_score at 75.\n7. If the role is not clearly software, AI, data, automation, cloud, IT, or digitalization, cap match_score at 60.\n8. If the role is primarily marketing, HR, sales, business development, finance, accounting, social media, content, SEO/SEA, customer success, or project coordination, cap match_score at 45.\n9. If company type is unclear, do not assign extra startup/company-fit points.\n10. If location is \"Check JD\" or unclear, do not give location points unless remote/work from home is clearly stated in the job description.\n11. If posted date is missing, do not reduce score by more than 5 points, but mention it in risk.\n12. If any hard cap lowers the score below 80, priority cannot be High.\n\nHigh priority requirements:\nOnly assign priority = High if all are true:\n- match_score >= 80\n- role is working student/internship/student-friendly\n- role is software/AI/data/automation/IT relevant\n- German is not strictly required OR English is clearly accepted\n- remote/hybrid is stated OR location is near Berlin/Germany/Germany/Germany/Germany/Germany\n- no major role-type mismatch\n\nOutput rules:\n- Return only JSON.\n- match_score must be a number from 0 to 100.\n- german_required and english_friendly must be exactly TRUE, FALSE, or UNCLEAR.\n- priority must be exactly High, Medium, or Low.\n- Be strict. Do not over-score interesting but impractical jobs.\n- Do not guess missing information. If unclear, say UNCLEAR and mention what needs confirmation in risk.\n- Keep why_good, risk, and recommended_action concise but specific."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        1520,
+        32
+      ],
+      "id": "bb3efb2e-a332-4cf3-8028-e5c9febcb8fe",
+      "name": "Message a model"
+    },
+    {
+      "parameters": {
+        "jsCode": "const allJobs = [];\n\nfor (const item of $input.all()) {\n  const jobs = item.json.data || [];\n  allJobs.push(...jobs);\n}\n\nconst studentSignals = [\n  \"working student\",\n  \"werkstudent\",\n  \"work student\",\n  \"student assistant\",\n  \"studentische hilfskraft\",\n  \"hiwi\",\n  \"intern\",\n  \"internship\",\n  \"praktikant\",\n  \"praktikum\",\n  \"pflichtpraktikum\",\n  \"student\",\n  \"studierende\",\n  \"studenten\"\n];\n\nconst techSignals = [\n  \"software\",\n  \"developer\",\n  \"engineer\",\n  \"engineering\",\n  \"entwickler\",\n  \"entwicklung\",\n  \"softwareentwicklung\",\n  \"frontend\",\n  \"backend\",\n  \"fullstack\",\n  \"full stack\",\n  \"web development\",\n  \"webentwicklung\",\n  \"java\",\n  \"javascript\",\n  \"typescript\",\n  \"react\",\n  \"node\",\n  \"python\",\n  \"sql\",\n  \"data\",\n  \"analytics\",\n  \"data engineering\",\n  \"data science\",\n  \"ai\",\n  \"ki\",\n  \"künstliche intelligenz\",\n  \"machine learning\",\n  \"automation\",\n  \"automatisierung\",\n  \"digitalisierung\",\n  \"it\",\n  \"cloud\",\n  \"devops\",\n  \"qa\",\n  \"testing\",\n  \"api\",\n  \"apis\",\n  \"rest\",\n  \"git\",\n  \"docker\",\n  \"rpa\",\n  \"llm\",\n  \"llms\"\n];\n\nconst hardRejectTitleTerms = [\n  \"senior\",\n  \"staff\",\n  \"lead\",\n  \"head of\",\n  \"principal\",\n  \"director\",\n  \"founder\",\n  \"founder's associate\",\n  \"customer success\",\n  \"sales\",\n  \"vertrieb\",\n  \"marketing\",\n  \"content\",\n  \"redaktion\",\n  \"copy\",\n  \"social media\",\n  \"recruiting\",\n  \"finance\",\n  \"controlling\",\n  \"investment\",\n  \"designer\",\n  \"ui designer\",\n  \"ux designer\",\n  \"projektassistenz\",\n  \"projektkoordination\",\n  \"assistenz\",\n  \"accounting\",\n  \"legal\",\n  \"public relations\",\n  \"traineeship public relations\",\n  \"kommunikation\",\n  \"journalismus\",\n  \"steuerberater\",\n  \"ausbildung\",\n  \"human resources\",\n  \"people operations\",\n  \"hr\",\n  \"seo\",\n  \"sea\",\n  \"social commerce\",\n  \"tiktok\",\n  \"business development\",\n  \"project engineer\",\n  \"market implementation\",\n  \"global it support\",\n  \"it-systemkaufperson\",\n  \"systemkaufperson\",\n  \"it support\",\n  \"support\",\n  \"hr-praktikum\",\n  \"people\"\n];\n\nconst softRejectTerms = [\n  \"customer service\",\n  \"call center\",\n  \"buchhaltung\",\n  \"steuer\",\n  \"personalmanager\",\n  \"grafikdesigner\",\n  \"art director\",\n  \"online marketing\",\n  \"social media manager\",\n  \"e-mail marketing\",\n  \"linkedin marketing\",\n  \"klimaanlage\",\n  \"wärmepumpe\",\n  \"waermepumpe\",\n  \"netzmanagement\",\n  \"evu-anmeldungen\",\n  \"people operations\",\n  \"human resources\",\n  \"seo\",\n  \"sea\",\n  \"tiktok\",\n  \"social commerce\",\n  \"ausbildung\",\n  \"project engineer\",\n  \"market implementation\",\n  \"it-systemkaufperson\",\n  \"global it support\",\n  \"hr\",\n  \"recruiting\",\n  \"business development\",\n  \"support\"\n];\n\nfunction cleanText(text) {\n  return (text || \"\")\n    .replace(/<[^>]*>/g, \" \")\n    .replace(/&nbsp;/g, \" \")\n    .replace(/&#x26;/g, \"&\")\n    .replace(/&amp;/g, \"&\")\n    .replace(/\\s+/g, \" \")\n    .replace(/\"/g, \"'\")\n    .trim();\n}\n\nfunction escapeRegex(str) {\n  return str.replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\");\n}\n\nfunction includesTerm(text, term) {\n  const t = term.trim().toLowerCase();\n  const escaped = escapeRegex(t);\n\n  // Avoid matching short terms like \"ai\" inside words like \"trainee\"\n  if (t.length <= 3) {\n    const regex = new RegExp(\n      `(^|[^a-zA-ZäöüÄÖÜß])${escaped}([^a-zA-ZäöüÄÖÜß]|$)`,\n      \"i\"\n    );\n    return regex.test(text);\n  }\n\n  return text.includes(t);\n}\n\nfunction includesAny(text, terms) {\n  return terms.some((term) => includesTerm(text, term));\n}\n\nfunction countMatches(text, terms) {\n  return terms.reduce((count, term) => {\n    return count + (includesTerm(text, term) ? 1 : 0);\n  }, 0);\n}\n\nfunction makeJobId(company, title, url) {\n  if (url) return url;\n  return `${company}-${title}`.toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n}\n\nconst seen = new Set();\n\nconst filtered = allJobs\n  .map((job) => {\n    const title = cleanText(job.title);\n    const company = cleanText(job.company_name);\n    const location = cleanText(job.location);\n    const description = cleanText(job.description);\n    const url = job.url || \"\";\n\n    const titleLower = title.toLowerCase();\n    const descriptionLower = description.toLowerCase();\n    const combinedLower = `${title} ${company} ${location} ${description}`.toLowerCase();\n\n    const jobTypes = Array.isArray(job.job_types) ? job.job_types.join(\", \") : \"\";\n    const tags = Array.isArray(job.tags) ? job.tags.join(\", \") : \"\";\n\n    return {\n      title,\n      company,\n      location,\n      description,\n      url,\n      titleLower,\n      descriptionLower,\n      combinedLower,\n      createdAt: job.created_at || \"\",\n      remote: job.remote || false,\n      tags,\n      jobTypes\n    };\n  })\n  .filter((job) => {\n    const id = makeJobId(job.company, job.title, job.url);\n\n    if (seen.has(id)) return false;\n    seen.add(id);\n\n    const titleHasHardReject = includesAny(job.titleLower, hardRejectTitleTerms);\n    const titleHasSoftReject = includesAny(job.titleLower, softRejectTerms);\n\n    if (titleHasHardReject || titleHasSoftReject) return false;\n\n    const titleStudentScore = countMatches(job.titleLower, studentSignals);\n    const combinedStudentScore = countMatches(job.combinedLower.slice(0, 2500), studentSignals);\n\n    const titleTechScore = countMatches(job.titleLower, techSignals);\n    const combinedTechScore = countMatches(job.combinedLower.slice(0, 2500), techSignals);\n\n    const jobTypesLower = job.jobTypes.toLowerCase();\n    const tagsLower = job.tags.toLowerCase();\n\n    const typeStudent =\n      jobTypesLower.includes(\"working student\") ||\n      jobTypesLower.includes(\"internship\") ||\n      jobTypesLower.includes(\"student\") ||\n      jobTypesLower.includes(\"hilfstätigkeit\");\n\n    const tagTech =\n      tagsLower.includes(\"it\") ||\n      tagsLower.includes(\"software\") ||\n      tagsLower.includes(\"engineering\") ||\n      tagsLower.includes(\"data\") ||\n      tagsLower.includes(\"information technology\") ||\n      tagsLower.includes(\"web development\") ||\n      tagsLower.includes(\"automation\") ||\n      tagsLower.includes(\"it security\") ||\n      tagsLower.includes(\"data scientist\");\n\n    const isStudentFriendly =\n      titleStudentScore >= 1 ||\n      typeStudent ||\n      combinedStudentScore >= 2;\n\n    const isTechRelevant =\n      titleTechScore >= 1 ||\n      tagTech ||\n      combinedTechScore >= 3;\n\n    return isStudentFriendly && isTechRelevant;\n  })\n  .map((job) => {\n    const text = `${job.titleLower} ${job.descriptionLower.slice(0, 2500)}`;\n\n    let preScore = 0;\n\n    // Student-role strength\n    if (job.titleLower.includes(\"working student\") || job.titleLower.includes(\"werkstudent\")) preScore += 35;\n    if (job.titleLower.includes(\"praktikum\") || job.titleLower.includes(\"intern\")) preScore += 20;\n    if (job.jobTypes.toLowerCase().includes(\"working student\")) preScore += 25;\n    if (job.jobTypes.toLowerCase().includes(\"student\")) preScore += 15;\n\n    // Technical title strength\n    if (\n      job.titleLower.includes(\"software\") ||\n      job.titleLower.includes(\"developer\") ||\n      job.titleLower.includes(\"entwicklung\") ||\n      job.titleLower.includes(\"engineering\")\n    ) preScore += 30;\n\n    if (\n      job.titleLower.includes(\"frontend\") ||\n      job.titleLower.includes(\"backend\") ||\n      job.titleLower.includes(\"fullstack\") ||\n      job.titleLower.includes(\"full stack\")\n    ) preScore += 25;\n\n    if (\n      job.titleLower.includes(\"data\") ||\n      job.titleLower.includes(\"analytics\") ||\n      job.titleLower.includes(\"ai\") ||\n      job.titleLower.includes(\"ki\") ||\n      job.titleLower.includes(\"automation\") ||\n      job.titleLower.includes(\"automatisierung\") ||\n      job.titleLower.includes(\"rpa\")\n    ) preScore += 25;\n\n    // Stack match\n    if (\n      text.includes(\"python\") ||\n      text.includes(\"typescript\") ||\n      text.includes(\"javascript\") ||\n      text.includes(\"react\") ||\n      text.includes(\"node\") ||\n      text.includes(\"sql\") ||\n      text.includes(\"java\") ||\n      text.includes(\"spring\")\n    ) preScore += 20;\n\n    if (\n      text.includes(\"api\") ||\n      text.includes(\"rest\") ||\n      text.includes(\"git\") ||\n      text.includes(\"docker\") ||\n      text.includes(\"ci/cd\") ||\n      text.includes(\"cloud\")\n    ) preScore += 10;\n\n    // AI / automation bonus\n    if (\n      text.includes(\"openai\") ||\n      text.includes(\"claude\") ||\n      text.includes(\"cursor\") ||\n      text.includes(\"codex\") ||\n      text.includes(\"llm\") ||\n      text.includes(\"ai-agent\") ||\n      text.includes(\"ki-tool\") ||\n      text.includes(\"automatisierung\") ||\n      text.includes(\"automation\")\n    ) preScore += 15;\n\n    // Language / remote bonus\n    if (\n      text.includes(\"english\") ||\n      text.includes(\"englisch\") ||\n      text.includes(\"german or english\") ||\n      text.includes(\"deutsch oder englisch\") ||\n      text.includes(\"deutsch- oder englisch\")\n    ) preScore += 15;\n\n    if (\n      text.includes(\"remote\") ||\n      text.includes(\"home-office\") ||\n      text.includes(\"homeoffice\") ||\n      text.includes(\"mobil\") ||\n      text.includes(\"mobile arbeit\")\n    ) preScore += 10;\n\n    // Preferred location bonus\n    if (\n      job.location.toLowerCase().includes(\"frankfurt\") ||\n      job.location.toLowerCase().includes(\"darmstadt\") ||\n      job.location.toLowerCase().includes(\"mainz\") ||\n      job.location.toLowerCase().includes(\"wiesbaden\") ||\n      job.location.toLowerCase().includes(\"offenbach\") ||\n      job.location.toLowerCase().includes(\"eschborn\")\n    ) preScore += 20;\n\n    // Penalize obvious weak fits\n    if (text.includes(\"deutsch c2\") || text.includes(\"muttersprachlich\") || text.includes(\"muttersprachlichem niveau\")) preScore -= 35;\n    if (text.includes(\"verhandlungssichere deutsch\") || text.includes(\"sehr gute deutschkenntnisse\")) preScore -= 20;\n    if (job.titleLower.includes(\"pflichtpraktikum\")) preScore -= 5;\n\n    return {\n      ...job,\n      preScore\n    };\n  })\n  .sort((a, b) => b.preScore - a.preScore)\n  .filter((job) => job.preScore >= 35)\n  .slice(0, 10)\n  .map((job) => {\n    return {\n      json: {\n        job_id: makeJobId(job.company, job.title, job.url),\n        date_found: new Date().toISOString(),\n        source: \"Arbeitnow\",\n        company: job.company || \"UNCLEAR\",\n        role: job.title || \"\",\n        location: job.location || \"Germany/Remote - check JD\",\n        job_url: job.url || \"\",\n        posted_date: job.createdAt\n          ? new Date(job.createdAt * 1000).toISOString().split(\"T\")[0]\n          : \"\",\n        job_description: job.description.slice(0, 3000),\n\n        language_requirement: \"\",\n        german_required: \"UNCLEAR\",\n        english_friendly: \"UNCLEAR\",\n        company_type: \"\",\n        tech_stack: \"\",\n        match_score: \"\",\n        priority: \"\",\n        why_good: \"\",\n        risk: \"\",\n        recommended_action: \"\",\n\n        cv_json_status: \"Not Started\",\n        cover_letter_status: \"Not Started\",\n        application_status: \"Found\",\n\n        applied_date: \"\",\n        follow_up_date: \"\",\n        contact_person: \"\",\n        hr_email: \"\",\n        linkedin_contact: \"\",\n        notes: `Arbeitnow paginated result. Pre-score: ${job.preScore}. Remote: ${job.remote}. Tags: ${job.tags}. Job types: ${job.jobTypes}. Needs AI scoring.`\n      }\n    };\n  });\n\nreturn filtered;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        832,
+        0
+      ],
+      "id": "48e91794-3775-4520-846c-b0f05a9bb96c",
+      "name": "Normalize Arbeitnow Jobs",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "query": "={{ $json.query }}",
+        "options": {
+          "search_depth": "advanced",
+          "max_results": 5,
+          "include_raw_content": false,
+          "include_images": false
+        }
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavily",
+      "typeVersion": 1,
+      "position": [
+        400,
+        272
+      ],
+      "id": "4bbda888-3cac-4534-a6c9-05c4dc9a329e",
+      "name": "Search"
+    },
+    {
+      "parameters": {
+        "jsCode": "const queries = [\n  {\n    query: `\"Working Student Software Engineering\" \"TypeScript\" \"React\" \"English\" Germany apply careers -linkedin -indeed -glassdoor -reddit -meetfrank -remoterocketship -devjobs`\n  },\n  {\n    query: `\"Working Student\" \"Frontend\" \"React\" \"English\" \"work from home\" Germany apply careers -linkedin -indeed -glassdoor -reddit -meetfrank -remoterocketship -devjobs`\n  },\n  {\n    query: `\"Werkstudent\" \"Frontend\" \"React\" \"Gute Deutsch- oder Englischkenntnisse\" Germany Bewerbung Karriere -linkedin -indeed -glassdoor -reddit -meetfrank -remoterocketship -devjobs`\n  },\n  {\n    query: `\"Working Student\" \"Full Stack\" \"TypeScript\" \"Node.js\" \"English\" Germany apply careers -linkedin -indeed -glassdoor -reddit -meetfrank -remoterocketship -devjobs`\n  },\n  {\n    query: `\"Working Student\" \"Software Development\" \"Python\" \"AI\" \"English\" Germany apply careers -linkedin -indeed -glassdoor -reddit -meetfrank -remoterocketship -devjobs`\n  },\n  {\n    query: `\"Werkstudent\" \"KI\" \"Automatisierung\" \"Python\" \"Germany\" Bewerbung Karriere -linkedin -indeed -glassdoor -reddit -meetfrank -remoterocketship -devjobs`\n  },\n  {\n    query: `\"Working Student\" \"AI\" \"Automation\" \"Germany\" \"English\" apply careers -linkedin -indeed -glassdoor -reddit -meetfrank -remoterocketship -devjobs`\n  },\n  {\n    query: `\"Working Student\" \"Data Engineering\" \"Python\" \"SQL\" \"English\" Germany apply careers -linkedin -indeed -glassdoor -reddit -meetfrank -remoterocketship -devjobs`\n  },\n  {\n    query: `\"Werkstudent Softwareentwicklung\" \"Germany\" \"Englisch\" Bewerbung Karriere -linkedin -indeed -glassdoor -reddit -meetfrank -remoterocketship -devjobs`\n  },\n  {\n    query: `\"Working Student Software Developer\" \"Berlin\" OR \"Germany\" \"English\" apply careers -linkedin -indeed -glassdoor -reddit -meetfrank -remoterocketship -devjobs`\n  }\n];\n\nreturn queries.map((item) => ({\n  json: item\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        208
+      ],
+      "id": "bf19dc1f-29f0-44f9-a106-7031d82d6abf",
+      "name": "Generate Tavily Queries"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst seen = new Set();\n\nconst deduped = [];\n\nfor (const item of items) {\n  const job = item.json;\n\n  const urlKey = (job.job_url || \"\").trim().toLowerCase();\n  const fallbackKey = `${job.company || \"\"}-${job.role || \"\"}-${job.location || \"\"}`\n    .toLowerCase()\n    .replace(/\\s+/g, \" \")\n    .trim();\n\n  const key = urlKey || fallbackKey;\n\n  if (!key) continue;\n  if (seen.has(key)) continue;\n\n  seen.add(key);\n  deduped.push({ json: job });\n}\n\n// Keep top 15 max before OpenAI to avoid slow/costly scoring\nreturn deduped.slice(0, 15);"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1328,
+        272
+      ],
+      "id": "b57b48de-3745-42ae-82ff-5a63b6aa6b90",
+      "name": "Deduplicate All Sources"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nfunction extractJson(text) {\n  if (!text || typeof text !== \"string\") return {};\n\n  let cleaned = text.trim();\n\n  cleaned = cleaned\n    .replace(/^```json\\s*/i, \"\")\n    .replace(/^```\\s*/i, \"\")\n    .replace(/```$/i, \"\")\n    .trim();\n\n  const firstBrace = cleaned.indexOf(\"{\");\n  const lastBrace = cleaned.lastIndexOf(\"}\");\n\n  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {\n    cleaned = cleaned.slice(firstBrace, lastBrace + 1);\n  }\n\n  return JSON.parse(cleaned);\n}\n\nreturn items.map((item, index) => {\n  const originalJob = $(\"Deduplicate All Sources\").all()[index].json;\n\n  const outputText =\n    item.json.output?.[0]?.content?.[0]?.text ||\n    item.json.message?.content ||\n    item.json.text ||\n    \"\";\n\n  let score = {};\n\n  try {\n    score = extractJson(outputText);\n  } catch (error) {\n    score = {\n      language_requirement: \"AI parse failed\",\n      german_required: \"UNCLEAR\",\n      english_friendly: \"UNCLEAR\",\n      company_type: \"\",\n      tech_stack: \"\",\n      match_score: 0,\n      priority: \"Low\",\n      why_good: \"\",\n      risk: `Could not parse AI output: ${outputText.slice(0, 300)}`,\n      recommended_action: \"Review manually\"\n    };\n  }\n\n  return {\n    json: {\n      ...originalJob,\n\n      language_requirement: score.language_requirement || \"\",\n      german_required: score.german_required || \"UNCLEAR\",\n      english_friendly: score.english_friendly || \"UNCLEAR\",\n      company_type: score.company_type || \"\",\n      tech_stack: score.tech_stack || \"\",\n      match_score: score.match_score ?? \"\",\n      priority: score.priority || \"\",\n      why_good: score.why_good || \"\",\n      risk: score.risk || \"\",\n      recommended_action: score.recommended_action || \"\",\n\n      notes: `${originalJob.notes || \"\"} AI scored.`\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        0
+      ],
+      "id": "f99af757-b3a4-4e89-9076-fef4a25e493c",
+      "name": "Merge Combined AI Score"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Google Sheet"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1839494036,
+          "mode": "list",
+          "cachedResultName": "Copy of Jobs"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {
+          "returnFirstMatch": false
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2128,
+        0
+      ],
+      "id": "357917c4-5490-430e-a7a1-5cc6f5634199",
+      "name": "Read Existing Job Sheet",
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all new jobs from the AI scoring/merge node\nconst newJobs = $('Merge Combined AI Score').all().map(item => item.json);\n\n// Get existing job IDs from the previous Code node\nconst existingIds = new Set(\n  $('Code in JavaScript').first().json.existing_job_ids || []\n);\n\n// Keep only jobs that are not already in Google Sheets\nconst filteredJobs = newJobs.filter(job => {\n  const id = job.job_id || job.job_url;\n  return id && !existingIds.has(id);\n});\n\n// Return full job rows, not just URLs\nreturn filteredJobs.map(job => ({\n  json: job\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2688,
+        0
+      ],
+      "id": "9099b537-0d7b-46d3-afc5-f487a2fb56e5",
+      "name": "Filter New Jobs Only"
+    },
+    {
+      "parameters": {
+        "jsCode": "const existingJobIds = new Set();\n\nfor (const item of $input.all()) {\n  const jobId = String(item.json.job_id || \"\").trim();\n  if (jobId) existingJobIds.add(jobId);\n}\n\nreturn [\n  {\n    json: {\n      existing_job_ids: Array.from(existingJobIds)\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2336,
+        0
+      ],
+      "id": "e2cd0cbc-5087-4acb-864b-13ad0524c62d",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nconst blockedDomains = [\n  \"reddit.com\",\n  \"glassdoor.com\",\n  \"indeed.com\",\n  \"linkedin.com/jobs/search\",\n  \"meetfrank.com\",\n  \"remoterocketship.com\",\n  \"devjobs.de/jobs\",\n  \"arbeitnow.com/jobs/werkstudent\",\n  \"arbeitnow.com/jobs/python\",\n  \"berlinstartupjobs.com/engineering\"\n];\n\nconst jobUrlHints = [\n  \"/careers\",\n  \"/career\",\n  \"/jobs/\",\n  \"/job/\",\n  \"/stellenangebote\",\n  \"/vacancies\",\n  \"/positions\",\n  \"/join-us\",\n  \"/recruiting\",\n  \"boards.greenhouse.io\",\n  \"greenhouse.io\",\n  \"jobs.lever.co\",\n  \"lever.co\",\n  \"personio.de\",\n  \"workable.com\",\n  \"ashbyhq.com\",\n  \"recruitee.com\",\n  \"join.com\",\n  \"teamtailor.com\",\n  \"smartrecruiters.com\"\n];\n\nconst studentRoleTerms = [\n  \"working student\",\n  \"werkstudent\",\n  \"werkstudentin\",\n  \"student assistant\",\n  \"studentische hilfskraft\",\n  \"hiwi\",\n  \"intern\",\n  \"internship\",\n  \"praktikum\",\n  \"praktikant\",\n  \"student\"\n];\n\nconst techTerms = [\n  \"software\",\n  \"frontend\",\n  \"backend\",\n  \"full stack\",\n  \"full-stack\",\n  \"developer\",\n  \"entwicklung\",\n  \"softwareentwicklung\",\n  \"react\",\n  \"typescript\",\n  \"javascript\",\n  \"node\",\n  \"python\",\n  \"data\",\n  \"ai\",\n  \"ki\",\n  \"automation\",\n  \"automatisierung\",\n  \"cloud\",\n  \"devops\",\n  \"it\",\n  \"api\",\n  \"sql\"\n];\n\nconst hardRejectTerms = [\n  \"reddit\",\n  \"salary expectations\",\n  \"top companies hiring\",\n  \"job recommendations\",\n  \"more jobs available\",\n  \"jobs in germany\",\n  \"search results\",\n  \"category\",\n  \"all jobs\",\n  \"job alert\",\n  \"similar jobs\"\n];\n\nfunction cleanText(value) {\n  return String(value || \"\")\n    .replace(/<[^>]*>/g, \" \")\n    .replace(/&nbsp;/g, \" \")\n    .replace(/&amp;/g, \"&\")\n    .replace(/\\s+/g, \" \")\n    .trim();\n}\n\nfunction includesAny(text, terms) {\n  return terms.some(term => text.includes(term));\n}\n\nfunction isBlockedUrl(url) {\n  const lower = url.toLowerCase();\n  return blockedDomains.some(domain => lower.includes(domain));\n}\n\nfunction detectSource(url) {\n  const lowerUrl = url.toLowerCase();\n\n  if (lowerUrl.includes(\"boards.greenhouse.io\")) return \"Greenhouse via Tavily\";\n  if (lowerUrl.includes(\"jobs.lever.co\")) return \"Lever via Tavily\";\n  if (lowerUrl.includes(\"personio.de\")) return \"Personio via Tavily\";\n  if (lowerUrl.includes(\"recruitee.com\")) return \"Recruitee via Tavily\";\n  if (lowerUrl.includes(\"join.com\")) return \"JOIN via Tavily\";\n  if (lowerUrl.includes(\"teamtailor.com\")) return \"Teamtailor via Tavily\";\n  if (lowerUrl.includes(\"ashbyhq.com\")) return \"Ashby via Tavily\";\n  if (lowerUrl.includes(\"smartrecruiters.com\")) return \"SmartRecruiters via Tavily\";\n  if (lowerUrl.includes(\"workable.com\")) return \"Workable via Tavily\";\n\n  return \"Tavily\";\n}\n\nfunction looksLikeDirectJob(url, title, content) {\n  const urlLower = url.toLowerCase();\n  const combined = `${url} ${title} ${content}`.toLowerCase();\n\n  if (!url || isBlockedUrl(url)) return false;\n  if (includesAny(combined, hardRejectTerms)) return false;\n\n  const hasJobUrlHint = includesAny(urlLower, jobUrlHints);\n  const hasStudentRole = includesAny(combined, studentRoleTerms);\n  const hasTech = includesAny(combined, techTerms);\n\n  return hasJobUrlHint && hasStudentRole && hasTech;\n}\n\nconst seen = new Set();\nconst output = [];\n\nfor (const item of items) {\n  const results = item.json.results || item.json.data || [];\n\n  for (const result of results) {\n    const url = result.url || result.link || \"\";\n    const title = cleanText(result.title || result.name || \"\");\n    const content = cleanText(result.content || result.snippet || result.description || \"\");\n\n    if (!looksLikeDirectJob(url, title, content)) continue;\n\n    const id = url.split(\"?\")[0].replace(/\\/$/, \"\");\n    if (seen.has(id)) continue;\n    seen.add(id);\n\n    const source = detectSource(url);\n\n    output.push({\n      json: {\n        job_id: id,\n        date_found: new Date().toISOString(),\n        source,\n        company: \"UNCLEAR\",\n        role: title,\n        location: \"Check JD\",\n        job_url: url,\n        posted_date: \"\",\n        job_description: content.slice(0, 3500),\n\n        language_requirement: \"\",\n        german_required: \"UNCLEAR\",\n        english_friendly: \"UNCLEAR\",\n        company_type: \"\",\n        tech_stack: \"\",\n        match_score: \"\",\n        priority: \"\",\n        why_good: \"\",\n        risk: \"\",\n        recommended_action: \"\",\n\n        cv_json_status: \"Not Started\",\n        cover_letter_status: \"Not Started\",\n        application_status: \"Found\",\n\n        applied_date: \"\",\n        follow_up_date: \"\",\n        contact_person: \"\",\n        hr_email: \"\",\n        linkedin_contact: \"\",\n        notes: `${source} targeted direct-job result. Tavily score: ${result.score || \"\"}. Needs AI scoring.`\n      }\n    });\n  }\n}\n\nreturn output.slice(0, 10);"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        272
+      ],
+      "id": "d27b527d-d107-4e64-af6a-009db18d67e2",
+      "name": "Filter Tavily Direct Jobs"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "37c1c72c-a086-4c7f-865d-b63a0e0be8f8",
+              "leftValue": "={{ $json.match_score }}",
+              "rightValue": 65,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "65dd3257-a576-4639-bafe-30266e48f6f7",
+              "leftValue": "={{ $json.priority }}",
+              "rightValue": "Low",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2896,
+        0
+      ],
+      "id": "81cedd68-c676-43e3-887e-de9334c2c093",
+      "name": "IF Match Score >= 65"
+    },
+    {
+      "parameters": {
+        "query": "={{ $json.query }}",
+        "options": {
+          "search_depth": "advanced",
+          "max_results": 5,
+          "include_raw_content": false,
+          "include_images": false
+        }
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavily",
+      "typeVersion": 1,
+      "position": [
+        384,
+        432
+      ],
+      "id": "833ba420-91d8-4824-a735-d8606838b631",
+      "name": "Search Greenhouse Jobs"
+    },
+    {
+      "parameters": {
+        "jsCode": "const queries = [\n  {\n    query: `site:boards.greenhouse.io \"Working Student\" \"Software\" Germany`\n  },\n  {\n    query: `site:boards.greenhouse.io \"Werkstudent\" \"Softwareentwicklung\" Germany`\n  },\n  {\n    query: `site:boards.greenhouse.io \"Working Student\" \"Frontend\" Germany`\n  },\n  {\n    query: `site:boards.greenhouse.io \"Working Student\" \"Backend\" Germany`\n  },\n  {\n    query: `site:boards.greenhouse.io \"Working Student\" \"Data\" Germany`\n  },\n  {\n    query: `site:boards.greenhouse.io \"Working Student\" \"AI\" Germany`\n  },\n  {\n    query: `site:boards.greenhouse.io \"Intern\" \"Software Engineering\" Germany`\n  },\n  {\n    query: `site:boards.greenhouse.io \"Working Student\" \"Automation\" Germany`\n  }\n];\n\nreturn queries.map(item => ({\n  json: item\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        192,
+        416
+      ],
+      "id": "11d822c7-42fa-4c01-a224-efc90983bcdf",
+      "name": "Generate Greenhouse Queries"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        976,
+        192
+      ],
+      "id": "72286388-f115-43c7-85b7-e9bcd81b3f85",
+      "name": "Merge Arbeitnow + Tavily"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1152,
+        272
+      ],
+      "id": "299b82aa-4520-4065-a9ae-8438e891de2a",
+      "name": "Merge All Sources"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nconst blockedDomains = [\n  \"reddit.com\",\n  \"glassdoor.com\",\n  \"indeed.com\",\n  \"linkedin.com/jobs/search\",\n  \"meetfrank.com\",\n  \"remoterocketship.com\",\n  \"devjobs.de/jobs\",\n  \"arbeitnow.com/jobs/werkstudent\",\n  \"arbeitnow.com/jobs/python\",\n  \"berlinstartupjobs.com/engineering\"\n];\n\nconst jobUrlHints = [\n  \"/careers\",\n  \"/career\",\n  \"/jobs/\",\n  \"/job/\",\n  \"/stellenangebote\",\n  \"/vacancies\",\n  \"/positions\",\n  \"/join-us\",\n  \"/recruiting\",\n  \"boards.greenhouse.io\",\n  \"greenhouse.io\",\n  \"jobs.lever.co\",\n  \"lever.co\",\n  \"personio.de\",\n  \"workable.com\",\n  \"ashbyhq.com\",\n  \"recruitee.com\",\n  \"join.com\",\n  \"teamtailor.com\",\n  \"smartrecruiters.com\"\n];\n\nconst studentRoleTerms = [\n  \"working student\",\n  \"werkstudent\",\n  \"werkstudentin\",\n  \"student assistant\",\n  \"studentische hilfskraft\",\n  \"hiwi\",\n  \"intern\",\n  \"internship\",\n  \"praktikum\",\n  \"praktikant\",\n  \"student\"\n];\n\nconst techTerms = [\n  \"software\",\n  \"frontend\",\n  \"backend\",\n  \"full stack\",\n  \"full-stack\",\n  \"developer\",\n  \"entwicklung\",\n  \"softwareentwicklung\",\n  \"react\",\n  \"typescript\",\n  \"javascript\",\n  \"node\",\n  \"python\",\n  \"data\",\n  \"ai\",\n  \"ki\",\n  \"automation\",\n  \"automatisierung\",\n  \"cloud\",\n  \"devops\",\n  \"it\",\n  \"api\",\n  \"sql\"\n];\n\nconst hardRejectTerms = [\n  \"reddit\",\n  \"salary expectations\",\n  \"top companies hiring\",\n  \"job recommendations\",\n  \"more jobs available\",\n  \"jobs in germany\",\n  \"search results\",\n  \"category\",\n  \"all jobs\",\n  \"job alert\",\n  \"similar jobs\"\n];\n\nfunction cleanText(value) {\n  return String(value || \"\")\n    .replace(/<[^>]*>/g, \" \")\n    .replace(/&nbsp;/g, \" \")\n    .replace(/&amp;/g, \"&\")\n    .replace(/\\s+/g, \" \")\n    .trim();\n}\n\nfunction includesAny(text, terms) {\n  return terms.some(term => text.includes(term));\n}\n\nfunction isBlockedUrl(url) {\n  const lower = url.toLowerCase();\n  return blockedDomains.some(domain => lower.includes(domain));\n}\n\nfunction detectSource(url) {\n  const lowerUrl = url.toLowerCase();\n\n  if (lowerUrl.includes(\"boards.greenhouse.io\")) return \"Greenhouse via Tavily\";\n  if (lowerUrl.includes(\"jobs.lever.co\")) return \"Lever via Tavily\";\n  if (lowerUrl.includes(\"personio.de\")) return \"Personio via Tavily\";\n  if (lowerUrl.includes(\"recruitee.com\")) return \"Recruitee via Tavily\";\n  if (lowerUrl.includes(\"join.com\")) return \"JOIN via Tavily\";\n  if (lowerUrl.includes(\"teamtailor.com\")) return \"Teamtailor via Tavily\";\n  if (lowerUrl.includes(\"ashbyhq.com\")) return \"Ashby via Tavily\";\n  if (lowerUrl.includes(\"smartrecruiters.com\")) return \"SmartRecruiters via Tavily\";\n  if (lowerUrl.includes(\"workable.com\")) return \"Workable via Tavily\";\n\n  return \"Tavily\";\n}\n\nfunction looksLikeDirectJob(url, title, content) {\n  const urlLower = url.toLowerCase();\n  const combined = `${url} ${title} ${content}`.toLowerCase();\n\n  if (!url || isBlockedUrl(url)) return false;\n  if (includesAny(combined, hardRejectTerms)) return false;\n\n  const hasJobUrlHint = includesAny(urlLower, jobUrlHints);\n  const hasStudentRole = includesAny(combined, studentRoleTerms);\n  const hasTech = includesAny(combined, techTerms);\n\n  return hasJobUrlHint && hasStudentRole && hasTech;\n}\n\nconst seen = new Set();\nconst output = [];\n\nfor (const item of items) {\n  const results = item.json.results || item.json.data || [];\n\n  for (const result of results) {\n    const url = result.url || result.link || \"\";\n    const title = cleanText(result.title || result.name || \"\");\n    const content = cleanText(result.content || result.snippet || result.description || \"\");\n\n    if (!looksLikeDirectJob(url, title, content)) continue;\n\n    const id = url.split(\"?\")[0].replace(/\\/$/, \"\");\n    if (seen.has(id)) continue;\n    seen.add(id);\n\n    const source = detectSource(url);\n\n    output.push({\n      json: {\n        job_id: id,\n        date_found: new Date().toISOString(),\n        source,\n        company: \"UNCLEAR\",\n        role: title,\n        location: \"Check JD\",\n        job_url: url,\n        posted_date: \"\",\n        job_description: content.slice(0, 3500),\n\n        language_requirement: \"\",\n        german_required: \"UNCLEAR\",\n        english_friendly: \"UNCLEAR\",\n        company_type: \"\",\n        tech_stack: \"\",\n        match_score: \"\",\n        priority: \"\",\n        why_good: \"\",\n        risk: \"\",\n        recommended_action: \"\",\n\n        cv_json_status: \"Not Started\",\n        cover_letter_status: \"Not Started\",\n        application_status: \"Found\",\n\n        applied_date: \"\",\n        follow_up_date: \"\",\n        contact_person: \"\",\n        hr_email: \"\",\n        linkedin_contact: \"\",\n        notes: `${source} targeted direct-job result. Tavily score: ${result.score || \"\"}. Needs AI scoring.`\n      }\n    });\n  }\n}\n\nreturn output.slice(0, 10);"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        448
+      ],
+      "id": "3524e8ba-4075-4b1e-b230-a5c3b86847b1",
+      "name": "Filter Greenhouse Direct Jobs"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 8,20 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -480,
+        80
+      ],
+      "id": "a1fcf845-aed9-4ff9-b33a-85f16c9b61f3",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        []
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Normalize Arbeitnow Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Merge Combined AI Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Arbeitnow Jobs": {
+      "main": [
+        [
+          {
+            "node": "Merge Arbeitnow + Tavily",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search": {
+      "main": [
+        [
+          {
+            "node": "Filter Tavily Direct Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Tavily Queries": {
+      "main": [
+        [
+          {
+            "node": "Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate All Sources": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Combined AI Score": {
+      "main": [
+        [
+          {
+            "node": "Read Existing Job Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Existing Job Sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter New Jobs Only": {
+      "main": [
+        [
+          {
+            "node": "IF Match Score >= 65",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Filter New Jobs Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Tavily Direct Jobs": {
+      "main": [
+        [
+          {
+            "node": "Merge Arbeitnow + Tavily",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "IF Match Score >= 65": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Greenhouse Jobs": {
+      "main": [
+        [
+          {
+            "node": "Filter Greenhouse Direct Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Greenhouse Queries": {
+      "main": [
+        [
+          {
+            "node": "Search Greenhouse Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Arbeitnow + Tavily": {
+      "main": [
+        [
+          {
+            "node": "Merge All Sources",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge All Sources": {
+      "main": [
+        [
+          {
+            "node": "Deduplicate All Sources",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Greenhouse Direct Jobs": {
+      "main": [
+        [
+          {
+            "node": "Merge All Sources",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Generate Tavily Queries",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Generate Greenhouse Queries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Europe/Berlin",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "049595b8-16d9-495a-a0d4-65b4d6ff923d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2214a042eb3154f2274e6e3265a1e2e050297f72ee4758a8d9473c4a8978ff3a"
+  },
+  "id": "nIIWP57679GWMQyX",
+  "tags": []
+}
